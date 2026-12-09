@@ -1,0 +1,22 @@
+# docker compose up --build
+services:
+  lab:
+    build: .
+    container_name: ae10-lab
+    environment:
+      FLATSAT_HOST: "1"          # the attacks go out through the sensor
+      SIM_ARGS: "${SIM_ARGS:-}"  # the satellite's starting state
+    ports:
+      - "127.0.0.1:8000:8000"    # ground console
+      - "127.0.0.1:5011:5011"    # sensor console
+      - "127.0.0.1:5010:5010"    # the frame link, for a second ground station
+    stdin_open: true
+    tty: true
+    restart: "no"
+    networks: [ae10]
+
+# Named so a second ground station, in its own compose file, can join it
+# with `networks: {ae10: {external: true, name: ae10_ae10}}` and reach the
+# satellite as lab:5010 without publishing anything to the host.
+networks:
+  ae10:

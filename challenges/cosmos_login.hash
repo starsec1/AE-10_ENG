@@ -1,0 +1,3 @@
+# operator credential captured from the COSMOS host
+# scheme: sha256(salt || password), salt is hex
+sha256$7a1c9f42e0b85d36$e66cb8b0ae945215e175cf8ff004fe2c1ca8b0254063bcee057002af0abfe85f
