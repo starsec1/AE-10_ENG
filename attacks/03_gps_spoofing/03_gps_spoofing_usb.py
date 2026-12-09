@@ -15,7 +15,7 @@
 # The lesson is unchanged and it is not about radio. Navigation and
 # authorisation get wired together because it is convenient, and a wrong fix
 # then becomes a permission. Nothing downstream can tell this fix from a real
-# one, which is the point.
+# one.
 #
 # Requires the course build. On stock firmware this APID does not exist and
 # the board answers with an error.

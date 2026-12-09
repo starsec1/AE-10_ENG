@@ -11,3 +11,7 @@ logs/
 .DS_Store
 .idea/
 .vscode/
+
+# COSMOS lab plugin build artifacts
+cosmos/target/**/*.gem
+*.gem

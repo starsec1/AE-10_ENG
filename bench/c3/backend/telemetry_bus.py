@@ -121,7 +121,7 @@ class TelemetryBus:
         # These three feed the watchdog's AES/debug-state tracking, which
         # only means something for FlatSat's actual STATUS/AES_CONFIG/
         # DEBUG_CONFIG TMs -- PWNCUBE shares APID 0x0C (STATUS) with
-        # FlatSat, and its status_flags always honestly report
+        # FlatSat, and its status_flags always report
         # secure_link=False. Feeding that into the SAME shared watchdog
         # object would leave FlatSat's own payload_is_encrypted flag
         # clobbered the next time the operator switches back -- so these

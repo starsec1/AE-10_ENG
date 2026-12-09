@@ -114,7 +114,7 @@ class Telemetry:
         trips over: with USB debug on, the downlink is cleartext no matter
         what the secure link says, so a before-and-after comparison of the
         hexdump shows nothing while the exploit is in fact working. The
-        flag in STATUS is the honest test, not the readability.
+        flag in STATUS is the authoritative test. The readability is not.
         """
         payload = data
         bypass = self.board.usb_debug_enabled or force_cleartext

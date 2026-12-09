@@ -1,0 +1,4 @@
+# CVE-2026-147510 - LENGTH protocol memory exhaustion.
+# A LENGTH-protocol interface with no max_length. A client that connects and sends
+# a 32-bit length of 0xFFFFFFFF makes COSMOS buffer toward a 4 GiB packet.
+INTERFACE PWNDOS_INT tcpip_server_interface.rb 38880 38880 10.0 nil LENGTH 0 32 0 1 BIG_ENDIAN 0 nil nil

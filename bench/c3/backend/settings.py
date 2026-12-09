@@ -29,7 +29,7 @@ SERIAL_READ_CHUNK = 4096
 # --- link-state watchdog thresholds ---
 # Tuned relative to the firmware's own periodic telemetry cadence
 # (t_radio_tm_data ~14s, t_radio_nav ~22s, t_radio_sync ~20s, beacon ~18s
-# by default in src/worker.cpp) — STALE trips before a normal gap between
+# by default in src/worker.cpp): STALE trips before a normal gap between
 # any two of those would, LOST gives real margin before declaring the link
 # down outright.
 STALE_AFTER_S = 30.0

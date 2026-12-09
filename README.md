@@ -199,10 +199,13 @@ and its flaws never cross the link, so the Space IDS cannot see them.
 `bench/cosmos-guard` is a second detection surface for the ground software, and
 the COSMOS exercises start with a credential lab (an offline wordlist crack) that
 gets you into the console. The full track, including the three published findings
-in OpenC3 COSMOS, is in [docs/GROUND-STATION.md](docs/GROUND-STATION.md).
+in OpenC3 COSMOS, is in [docs/GROUND-STATION.md](docs/GROUND-STATION.md). You run
+the attacks against your own COSMOS 7.3.0, installed from OpenC3; this repo ships
+the attacker tooling, the detector and the lab plugins (`cosmos/`), never a COSMOS
+install. All three CVEs were verified live: see [cosmos/VERIFICATION.md](cosmos/VERIFICATION.md).
 
 ```bash
-python3 attacks/cosmos/crack_login.py          # recover the console password
+python3 attacks/cosmos/crack_login.py           # recover the console password
 cd bench/cosmos-guard && python3 -m pytest -q   # the detections, with exploits
 ```
 

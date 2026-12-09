@@ -57,7 +57,7 @@ def find_boards() -> list[dict]:
 
 def classify_port(device: str, baud: int = 921600,
                   listen: float = 1.2) -> str:
-    """"console", "binary" or "unknown" — decided by listening only.
+    """"console", "binary" or "unknown", decided by listening only.
 
     A FlatSat exposes two CDC interfaces with the same serial number, and
     which one carries frames is not stable across replugs or rebuilds. The

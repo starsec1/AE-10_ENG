@@ -48,7 +48,7 @@ MISSION_FLAG_USB_DEBUG = 0x40
 def secure_link_bit(payload):
     """Whether the board says its secure link is on, or None if unreadable.
 
-    This is the honest test, and the readability of the telemetry is not.
+    This is the authoritative test. The readability of the telemetry is not.
     With USB debug enabled the firmware skips encrypting the downlink
     regardless of the secure link:
 

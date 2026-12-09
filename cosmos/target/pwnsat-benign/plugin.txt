@@ -1,0 +1,3 @@
+# The clean baseline: no traversal, no unbounded LENGTH. The observer must stay
+# silent on this plugin.
+TARGET PWNSAFE PWNSAFE

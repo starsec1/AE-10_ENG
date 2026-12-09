@@ -25,5 +25,5 @@ SOFTWARE.
 This license covers all PWNSAT-authored code and documentation in this
 repository. `PWNSAT-C3` does not vendor any third-party source code; it
 depends at runtime on separately-installed third-party packages (FastAPI,
-GNU Radio, SoapySDR, pyusb/libusb, etc.) under their own licenses — see
+GNU Radio, SoapySDR, pyusb/libusb, etc.) under their own licenses, see
 [`INSTALL.md`](INSTALL.md) for the full dependency list.

@@ -30,7 +30,7 @@ The default receiver parameters match the current Pwnsat downlink lab profile:
 | --- | --- |
 | Center frequency | `916000000` Hz |
 | LoRa channel bandwidth | `250000` Hz |
-| Hardware sample rate | RTL-SDR: `250000` Hz (= bandwidth, sampled directly). HackRF: `2000000` Hz (see below — HackRF cannot sample at 250 kHz directly). |
+| Hardware sample rate | RTL-SDR: `250000` Hz (= bandwidth, sampled directly). HackRF: `2000000` Hz (see below: HackRF cannot sample at 250 kHz directly). |
 | Spreading factor | `7` |
 | Coding rate | Firmware `CR5`, equivalent to LoRa 4/5; represented as `cr=1` in the GNU Radio LoRa block |
 | Sync word | `0x12` |
@@ -56,7 +56,7 @@ of `bandwidth`; override it with `-sr/--source-samp-rate` if you change
 ### Gain stage naming
 
 RTL-SDR exposes a single tuner gain, tried first for `--rf-gain`. HackRF
-splits gain into separate LNA and VGA stages instead — the flowgraph tries
+splits gain into separate LNA and VGA stages instead, the flowgraph tries
 Soapy gain names `IF`/`LNA` for `--if-gain` and `BB`/`VGA` for `--bb-gain`, in
 that order, so the same three CLI flags (`--rf-gain`/`--if-gain`/`--bb-gain`)
 work unmodified on either device without you needing to know SoapySDR's

@@ -1,0 +1,4 @@
+# CVE-2026-147525 - ConfigParser#read_file path traversal via TEMPLATE_FILE.
+# At plugin install, the packet-config parser calls read_file on the TEMPLATE_FILE
+# path with no directory restriction, so an absolute or ../ path reads any host file.
+TARGET PWNLEAK PWNLEAK

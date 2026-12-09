@@ -1,4 +1,4 @@
-# Space IDS — the sensor in the middle of the lab
+# Space IDS: the sensor in the middle of the lab
 
 ```
 FlatSat  --USB-->  [ Space IDS ]  -->  PWNSAT-C3
@@ -19,7 +19,7 @@ classifies every frame and passes it to the console untouched. In logical terms
 it sits exactly in the middle, and that is what makes the alert arrive while the
 attack is running rather than after it.
 
-**It watches both directions, and that is the point.** Every attack in the
+**It watches both directions.** Every attack in the
 course is something the operator *sends*. A sensor that only looked at
 telemetry would see none of them.
 
@@ -79,14 +79,14 @@ is **not** this finding. It has no credential rather than one out of order, and
 `unauthenticated-tc` owns that case. Keeping the two apart is what stops this
 rule from firing in every capture and meaning nothing.
 
-### The rule that keeps the no-radio claim honest
+### The rule that enforces the no-radio claim
 
 `radio-origin-frame` is the one that matters for that promise. The course
 firmware holds both SX1262 in reset, so **no frame can arrive over the air**. If
 the board reports one, either it is not running the course build, or the event
 channel is not coming from the board.
 
-That keeps "nothing radiates" honest for the whole class, not only at the moment
+That enforces "nothing radiates" for the whole class, not only at the moment
 of flashing. Against stock firmware you turn it off with `--stock-firmware`.
 
 > `crc-accepted` can only come from the radio, so on a course build it always

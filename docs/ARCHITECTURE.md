@@ -79,7 +79,7 @@ exercises turn:
 
 Pass these through `SIM_ARGS` when you bring the lab up (see
 [ATTACKS.md](ATTACKS.md)). Some detections only make sense from a particular
-starting state, which is the point: encryption hides a malformed or
+starting state: encryption hides a malformed or
 unauthenticated command from a reader, so the same attack that is caught in the
 clear is invisible once the link is doing its job.
 
@@ -90,21 +90,21 @@ The Space IDS raises alerts from two kinds of evidence.
 **Frame rules** read each SPP frame as it passes, in either direction, and need
 nothing from the satellite:
 
-- `unknown-apid-rate` — a burst of probes against APIDs that do not exist (recon).
-- `duplicate-frame` — the same authenticated frame seen twice (replay).
-- `length-mismatch` / `length-underflow` — a declared length that disagrees with
+- `unknown-apid-rate`: a burst of probes against APIDs that do not exist (recon).
+- `duplicate-frame`: the same authenticated frame seen twice (replay).
+- `length-mismatch` / `length-underflow`: a declared length that disagrees with
   the frame, or one below the application header (the integer-underflow crash).
-- `position-jump` — two NAV fixes further apart than an orbit could travel.
+- `position-jump`: two NAV fixes further apart than an orbit could travel.
 - `sequence-regression`, `refused-command-burst`, `crc-accepted`, `radio-origin-frame`.
 
 **Board-event rules** read events the satellite emits about its own state, on a
 dedicated cleartext event channel (APID 0x20). This is how the sensor learns
 that a command actually executed, not just that it was sent:
 
-- `unauthenticated-tc` — a critical command executed with the secure link off.
-- `secure-link-downgrade` — the link was switched off by telecommand.
-- `command-before-auth` — a command ran before the ground-station handshake.
-- `flash-read-sweep` — a walk through the flash read window.
+- `unauthenticated-tc`: a critical command executed with the secure link off.
+- `secure-link-downgrade`: the link was switched off by telecommand.
+- `command-before-auth`: a command ran before the ground-station handshake.
+- `flash-read-sweep`: a walk through the flash read window.
 - `gate-exemption-chain`, `refused-command-burst`.
 
 A receipt event carries the command's APID, its result, and flags for whether it

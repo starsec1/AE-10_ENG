@@ -80,7 +80,7 @@ class Detection:
         arrow = {"up": "UP  ", "down": "DOWN", "capture": "    "}.get(self.direction, "    ")
         tag = self.iob if self.taxonomy == "SPARTA" else f"{self.iob}*"
         return (f"[{self.severity.upper():8}] {arrow} {self.rule:24} {tag:8} "
-                f"{self.label} — {self.detail}")
+                f"{self.label}, {self.detail}")
 
 
 def _ground_km(a: tuple[float, float], b: tuple[float, float]) -> float:
@@ -201,9 +201,8 @@ class SpaceIDS:
     def _position_jump(self, p: SpacePacket, i: int) -> None:
         """A platform in low orbit sweeps its ground track at about 7 km per
         second. A fix that moves further than that between two consecutive
-        reports did not come from the orbit. The ceiling is loose on purpose:
-        it is not there to measure the orbit, it is there to be impossible to
-        reach by flying."""
+        reports did not come from the orbit. The ceiling is loose on purpose: it sits beyond anything a real pass
+        could reach by flying."""
         if p.apid != APID_NAV or len(p.payload) < NAV_MIN_LEN:
             return
         lat = int.from_bytes(p.payload[NAV_LAT_OFFSET:NAV_LAT_OFFSET + 4],
@@ -267,7 +266,7 @@ class SpaceIDS:
         arrive by radio. If the board says one did, either it is not running
         the course build or the event stream is not coming from the board.
 
-        This is the rule that keeps the "nothing radiates" claim honest for the
+        This is the rule that enforces the "nothing radiates" claim for the
         length of the workshop instead of only at flashing time."""
         if self.radio_disabled_build and e.origin == "radio":
             self._fire("radio-origin-frame", "PWN-1", i,
