@@ -25,6 +25,73 @@ the satellite lab is yours. The console authenticates with a single password
 target definition and the vulnerable version to run; this repository ships the
 attacker tooling, the detector, and the challenge files, not a COSMOS install.
 
+## Step 0: install and start COSMOS 7.3.0
+
+The target is OpenC3 COSMOS, and you run your own copy. You install it from
+OpenC3; this repository ships none of COSMOS. It runs in the same virtual machine
+as the satellite lab, in its own containers on its own ports, so the two do not
+collide.
+
+**The version matters.** Install **7.3.0**, the last release that still carries
+the three findings. Version 7.4.0 patched all three, so on `latest` the exploits
+in steps 2 and 3 do nothing. You pin the version in one line of `.env` below.
+
+**1. Get COSMOS from OpenC3.**
+
+```bash
+git clone https://github.com/OpenC3/cosmos.git
+cd cosmos
+```
+
+**2. Pin the vulnerable version and set the lab password.** Open `.env` and set
+these two values, leaving the rest as they are:
+
+```
+OPENC3_TAG=7.3.0
+OPENC3_SERVICE_PASSWORD=Operator!2026
+```
+
+`OPENC3_TAG=7.3.0` is what pulls the vulnerable images; `latest` would pull the
+patched 7.4.0. `Operator!2026` is the password the credential lab in step 1
+recovers, so setting it here ties the crack to a login that works.
+
+**3. Bring it up.** This pulls the 7.3.0 images and starts the stack (nine
+containers). The first run takes a few minutes.
+
+```bash
+OPENC3_DEVEL=0 ./openc3.sh run
+```
+
+`OPENC3_DEVEL=0` runs the released 7.3.0 images instead of building from source.
+Leave this terminal running and open another one to work in.
+
+**4. Open the console.** In the virtual machine's browser:
+
+<http://localhost:2900>
+
+The first visit asks you to set an admin password. COSMOS stores that one with
+Argon2id, so it is not the password the wordlist recovers. The crack recovers the
+**service** password, and that is the API token the attacks use. Set any admin
+password and keep it.
+
+**5. Confirm it is up and locked.**
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:2900/                      # 200
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:2900/openc3-api/plugins    # 401
+```
+
+200 then 401 means COSMOS is running and refusing anonymous calls. That is where
+step 1 begins.
+
+**Stopping and resetting.**
+
+```bash
+./openc3.sh stop                 # stop the stack, keep the data
+OPENC3_DEVEL=0 ./openc3.sh run   # bring it back
+./openc3.sh cleanup              # remove the stack and its volumes
+```
+
 ## Step 1: get in (the credential lab)
 
 The two path-traversal findings need an authenticated session to load a crafted

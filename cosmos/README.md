@@ -5,7 +5,8 @@ from OpenC3 (the published vulnerable version, patched in 7.4.0). This directory
 is the Starsec lab material, all MIT: the malicious plugins you install into that
 COSMOS, a clean baseline, and the build script. It ships **no COSMOS source**,
 COSMOS is source-available under the OpenC3 Builder's License, so you install it
-yourself.
+yourself. The install-and-start steps, with the `OPENC3_TAG=7.3.0` pin that makes
+it the vulnerable build, are Step 0 of `../docs/GROUND-STATION.md`.
 
 ```
 target/
